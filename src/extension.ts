@@ -40,11 +40,13 @@ async function lockGroups(
 
   const verb = locked === 1 ? "is" : "are";
   const msg =
-    locked === groups.length
-      ? groups.length === 1
-        ? `The editor group ${verb} now locked.`
-        : `All ${locked} editor groups ${verb} now locked.`
-      : `${locked} of ${groups.length} editor groups ${verb} now locked.`;
+    groups.length === 0
+      ? "No editor groups to lock."
+      : locked === groups.length
+        ? groups.length === 1
+          ? `The editor group ${verb} now locked.`
+          : `All ${locked} editor groups ${verb} now locked.`
+        : `${locked} of ${groups.length} editor groups ${verb} now locked.`;
   vscode.window.showInformationMessage(msg);
 
   if (locked < groups.length) {
