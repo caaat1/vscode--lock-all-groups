@@ -1,13 +1,14 @@
 import * as vscode from "vscode";
-import { activateTabContent, focusGroupByIndex } from "../groups";
-import type { FocusSnapshot } from "./types";
+import { activateTabContent } from "../group/activate/tabContent";
+import { focusGroup } from "../group/focus";
+import type { FocusSnapshot } from "./snapshot";
 
 export async function restoreFocus(snapshot: FocusSnapshot): Promise<void> {
   const allGroups = vscode.window.tabGroups.all;
   const index = allGroups.indexOf(snapshot.group);
   if (index < 0) return;
 
-  await focusGroupByIndex(index);
+  await focusGroup(index);
 
   const current = vscode.window.tabGroups.activeTabGroup;
   if (

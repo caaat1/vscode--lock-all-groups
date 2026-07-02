@@ -1,16 +1,18 @@
 import * as vscode from "vscode";
-import { activateEmptyGroup } from "./activate-empty-group";
-import { activateTabContent } from "./activate-tab-content";
-import { focusGroupByIndex } from "./focus-by-index";
+import { activateEmpty } from "./activate/empty";
+import { activateTabContent } from "./activate/tabContent";
+import { focusGroup } from "./focus";
 
-// Activates a group by reopening its content at the group's viewColumn —
-// grid-aware, since viewColumn is a stable flattened index (documented order
-// for a 2x2 grid: 1,2 / 3,4), not a visual-column position. Empty groups are
-// handled directly rather than via fallback, since locking them is a normal
-// part of this extension's job. Cycling is the sole true fallback, reserved
-// for tab kinds with no direct reopen API (webview, terminal, ...) — it's
-// the only strategy that doesn't depend on viewColumn addressing, so it's
-// the only thing left to try if that addressing itself is the problem.
+/**
+ * Activates a group by reopening its content at the group's viewColumn —
+ * grid-aware, since viewColumn is a stable flattened index (documented order
+ * for a 2x2 grid: 1,2 / 3,4), not a visual-column position. Empty groups are
+ * handled directly rather than via fallback, since locking them is a normal
+ * part of this extension's job. Cycling is the sole true fallback, reserved
+ * for tab kinds with no direct reopen API (webview, terminal, ...) — it's
+ * the only strategy that doesn't depend on viewColumn addressing, so it's
+ * the only thing left to try if that addressing itself is the problem.
+ */
 export async function activateGroup(
   group: vscode.TabGroup,
 ): Promise<(() => Promise<void>) | undefined> {
@@ -18,11 +20,11 @@ export async function activateGroup(
   let cleanup: (() => Promise<void>) | undefined;
 
   if (input === undefined) {
-    cleanup = await activateEmptyGroup(group);
+    cleanup = await activateEmpty(group);
   } else if (!(await activateTabContent(input, group.viewColumn))) {
     const fullIndex = vscode.window.tabGroups.all.indexOf(group);
     if (fullIndex >= 0) {
-      await focusGroupByIndex(fullIndex);
+      await focusGroup(fullIndex);
     }
   }
 

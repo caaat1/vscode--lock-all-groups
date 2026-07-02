@@ -1,8 +1,10 @@
 import * as vscode from "vscode";
 
-// Reopens a tab's content by its type, targeting a specific view column —
-// there is no single VS Code API to "activate group N, whatever is in it."
-// Returns false for tab kinds with no direct reopen API (webview, terminal, ...).
+/**
+ * Reopens a tab's content by its type, targeting a specific view column —
+ * there is no single VS Code API to "activate group N, whatever is in it."
+ * Returns false for tab kinds with no direct reopen API (webview, terminal, ...).
+ */
 export async function activateTabContent(
   input: unknown,
   viewColumn: vscode.ViewColumn,

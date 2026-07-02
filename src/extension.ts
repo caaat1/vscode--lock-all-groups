@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
-import { memorizeFocus, restoreFocus } from "./focus";
-import { activateGroup } from "./groups";
+import { memorizeFocus } from "./focus/memorize";
+import { restoreFocus } from "./focus/restore";
+import { activateGroup } from "./group/activate";
 
 async function lockGroups(
   groups: readonly vscode.TabGroup[],
@@ -47,7 +48,9 @@ async function lockGroups(
   vscode.window.showInformationMessage(msg);
 
   if (locked < groups.length) {
-    out.appendLine(`locked ${locked} of ${groups.length} — see above for skipped groups`);
+    out.appendLine(
+      `locked ${locked} of ${groups.length} — see above for skipped groups`,
+    );
     out.show(true);
   }
 
@@ -75,5 +78,4 @@ export function activate(context: vscode.ExtensionContext): void {
     ),
   );
 }
-
 export function deactivate(): void {}
