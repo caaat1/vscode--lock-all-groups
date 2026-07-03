@@ -1,7 +1,8 @@
-import * as vscode from "vscode";
-import { activateEmpty } from "./activate/empty";
-import { activateTabContent } from "./activate/tabContent";
-import { focusGroup } from "./focus";
+import * as vscode from 'vscode'
+
+import { activateEmpty } from './activate/empty'
+import { activateTabContent } from './activate/tabContent'
+import { focusGroup } from './focus'
 
 /**
  * Activates a group by reopening its content at the group's viewColumn —
@@ -14,17 +15,17 @@ import { focusGroup } from "./focus";
  * the only thing left to try if that addressing itself is the problem.
  */
 export async function activateGroup(
-  group: vscode.TabGroup,
+  group: vscode.TabGroup
 ): Promise<(() => Promise<void>) | undefined> {
-  const input = group.activeTab?.input;
-  let cleanup: (() => Promise<void>) | undefined;
+  const input = group.activeTab?.input
+  let cleanup: (() => Promise<void>) | undefined
 
   if (input === undefined) {
-    cleanup = await activateEmpty(group);
+    cleanup = await activateEmpty(group)
   } else if (!(await activateTabContent(input, group.viewColumn))) {
-    const fullIndex = vscode.window.tabGroups.all.indexOf(group);
+    const fullIndex = vscode.window.tabGroups.all.indexOf(group)
     if (fullIndex >= 0) {
-      await focusGroup(fullIndex);
+      await focusGroup(fullIndex)
     }
   }
 
@@ -35,13 +36,13 @@ export async function activateGroup(
   if (vscode.window.tabGroups.activeTabGroup !== group) {
     if (cleanup !== undefined) {
       try {
-        await cleanup();
+        await cleanup()
       } catch {
         /* ignore */
       }
     }
-    throw new Error("activation landed on a different group than intended");
+    throw new Error('activation landed on a different group than intended')
   }
 
-  return cleanup;
+  return cleanup
 }

@@ -1,4 +1,4 @@
-import * as vscode from "vscode";
+import * as vscode from 'vscode'
 
 /**
  * Empty groups are a normal, expected case for this extension (not a failure
@@ -8,19 +8,21 @@ import * as vscode from "vscode";
  * that specific tab by reference, once the caller is done locking.
  */
 export async function activateEmpty(
-  group: vscode.TabGroup,
+  group: vscode.TabGroup
 ): Promise<(() => Promise<void>) | undefined> {
-  const doc = await vscode.workspace.openTextDocument({ content: "" });
+  const doc = await vscode.workspace.openTextDocument({ content: '' })
   await vscode.window.showTextDocument(doc, {
     viewColumn: group.viewColumn,
     preserveFocus: false,
     preview: true,
-  });
+  })
 
-  const tab = vscode.window.tabGroups.activeTabGroup.activeTab;
-  if (tab === undefined) return undefined;
+  const tab = vscode.window.tabGroups.activeTabGroup.activeTab
+  if (tab === undefined) {
+    return undefined
+  }
 
   return async (): Promise<void> => {
-    await vscode.window.tabGroups.close(tab);
-  };
+    await vscode.window.tabGroups.close(tab)
+  }
 }

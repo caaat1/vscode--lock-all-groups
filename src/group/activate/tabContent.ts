@@ -1,4 +1,4 @@
-import * as vscode from "vscode";
+import * as vscode from 'vscode'
 
 /**
  * Reopens a tab's content by its type, targeting a specific view column —
@@ -7,33 +7,46 @@ import * as vscode from "vscode";
  */
 export async function activateTabContent(
   input: unknown,
-  viewColumn: vscode.ViewColumn,
+  viewColumn: vscode.ViewColumn
 ): Promise<boolean> {
   if (input instanceof vscode.TabInputText) {
-    await vscode.window.showTextDocument(input.uri, { viewColumn, preserveFocus: false });
-    return true;
+    await vscode.window.showTextDocument(input.uri, {
+      viewColumn,
+      preserveFocus: false,
+    })
+    return true
   }
   if (input instanceof vscode.TabInputTextDiff) {
     await vscode.commands.executeCommand(
-      "vscode.diff",
+      'vscode.diff',
       input.original,
       input.modified,
       undefined,
-      { viewColumn },
-    );
-    return true;
+      { viewColumn }
+    )
+    return true
   }
   if (input instanceof vscode.TabInputNotebook) {
-    await vscode.commands.executeCommand("vscode.openWith", input.uri, input.notebookType, {
-      viewColumn,
-    });
-    return true;
+    await vscode.commands.executeCommand(
+      'vscode.openWith',
+      input.uri,
+      input.notebookType,
+      {
+        viewColumn,
+      }
+    )
+    return true
   }
   if (input instanceof vscode.TabInputCustom) {
-    await vscode.commands.executeCommand("vscode.openWith", input.uri, input.viewType, {
-      viewColumn,
-    });
-    return true;
+    await vscode.commands.executeCommand(
+      'vscode.openWith',
+      input.uri,
+      input.viewType,
+      {
+        viewColumn,
+      }
+    )
+    return true
   }
-  return false;
+  return false
 }

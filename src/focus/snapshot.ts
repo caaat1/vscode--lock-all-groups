@@ -1,6 +1,6 @@
-import * as vscode from "vscode";
+import type * as vscode from 'vscode'
 
 export interface FocusSnapshot {
-  readonly group: vscode.TabGroup;
-  readonly tab: vscode.Tab | undefined;
+  readonly group: vscode.TabGroup
+  readonly tab: vscode.Tab | undefined
 }

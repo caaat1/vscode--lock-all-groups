@@ -6,9 +6,9 @@ Lock your entire editor layout at once — prevents files from opening in the wr
 
 Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run one of:
 
-| Command | What it does |
-|---|---|
-| **Lock All Editor Groups** | Locks every group, including empty ones |
+| Command                         | What it does                               |
+| ------------------------------- | ------------------------------------------ |
+| **Lock All Editor Groups**      | Locks every group, including empty ones    |
 | **Lock Occupied Editor Groups** | Locks only groups that currently have tabs |
 
 To unlock, right-click any group's tab bar and choose **Unlock Group**, or use the built-in **Unlock Editor Group** command.

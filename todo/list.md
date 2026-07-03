@@ -17,15 +17,10 @@ Legend & rules (keep this list low-effort):
 
 ## Now
 
-
 ## Next
-
 
 ## Someday
 
-
 ## Inbox
 
-
 ## Done
-

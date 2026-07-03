@@ -1,4 +1,4 @@
-import * as vscode from "vscode";
+import * as vscode from 'vscode'
 
 /**
  * The only activation strategy that doesn't depend on viewColumn addressing —
@@ -15,8 +15,8 @@ import * as vscode from "vscode";
  * focusFirstEditorGroup/focusNextGroup (used here) has no such side effect.
  */
 export async function focusGroup(index: number): Promise<void> {
-  await vscode.commands.executeCommand("workbench.action.focusFirstEditorGroup");
+  await vscode.commands.executeCommand('workbench.action.focusFirstEditorGroup')
   for (let step = 0; step < index; step++) {
-    await vscode.commands.executeCommand("workbench.action.focusNextGroup");
+    await vscode.commands.executeCommand('workbench.action.focusNextGroup')
   }
 }
