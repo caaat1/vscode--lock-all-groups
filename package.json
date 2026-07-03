@@ -59,6 +59,9 @@
     "prewatch": "npm run clean",
     "publish": "vsce publish --out dist/vsix/",
     "sync-repo-description": "node _syncRepoDescription.js",
+    "todo": "node todo/_cli.js",
+    "todo-add": "node todo/_cli.js add",
+    "todo-done": "node todo/_cli.js done",
     "vscode:prepublish": "npm run compile",
     "watch": "tsc --watch -p ./"
   },
