@@ -58,7 +58,7 @@
     "precompile": "npm run clean",
     "prewatch": "npm run clean",
     "publish": "vsce publish --out dist/vsix/",
-    "sync-repo-description": "node _sync-repo-description.js",
+    "sync-repo-description": "node _syncRepoDescription.js",
     "vscode:prepublish": "npm run compile",
     "watch": "tsc --watch -p ./"
   },

@@ -1,4 +1,4 @@
-_sync-repo-description.js
+_syncRepoDescription.js
 .gitignore
 .vscode/**
 *.vsix
