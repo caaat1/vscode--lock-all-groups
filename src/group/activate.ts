@@ -1,8 +1,14 @@
+import { setTimeout as sleep } from 'node:timers/promises'
+
 import * as vscode from 'vscode'
 
 import { activateEmpty } from './activate/empty'
 import { activateTabContent } from './activate/tabContent'
 import { focusGroup } from './focus'
+
+// How long to wait before rechecking activation once it lands on the wrong
+// group — see the comment at the call site for why this is often transient.
+const REFOCUS_SETTLE_DELAY_MS = 100
 
 /**
  * Activates a group by reopening its content at the group's viewColumn —
@@ -33,6 +39,15 @@ export async function activateGroup(
   // (cycling especially — it has no addressing precision to verify against).
   // Confirm before the caller locks whatever is currently active, otherwise
   // a mistarget would silently lock a neighboring group instead.
+  if (vscode.window.tabGroups.activeTabGroup !== group) {
+    // Often transient for a group in an auxiliary window: VS Code brings the
+    // window to the front via an async Electron call that isn't part of the
+    // awaited reveal chain above, so the real focus transfer can still be in
+    // flight when checked immediately (microsoft/vscode#198797). One
+    // wait-and-recheck clears most of those false negatives.
+    await sleep(REFOCUS_SETTLE_DELAY_MS)
+  }
+
   if (vscode.window.tabGroups.activeTabGroup !== group) {
     if (cleanup !== undefined) {
       try {
