@@ -1,0 +1,60 @@
+{
+  // One file = one full test case (a single "go"): the setup you check before
+  // running a command, plus the outcome you observe after. For each new test,
+  // copy this file to repro/<testId>.json (e.g. repro/T1.json), strip these
+  // comments if you want strict JSON, fill in "context" before running the
+  // command, then fill in "results" after.
+  "testId": "T1", // match this to the filename; purely for readability if the file is ever moved or pasted elsewhere
+
+  "context": {
+    "environment": {
+      "vscodeVersion": "1.127.0", // Help > About
+      "os": "Windows 11 Pro Insider Preview 26H2 (build 26300)",
+      "extensionVersion": "0.1.9"
+    },
+    "windows": [
+      {
+        "id": "main", // "main", or "aux-1", "aux-2", ... for floating/torn-off windows
+        "kind": "main", // "main" | "auxiliary"
+        "hasOsFocus": true, // true for exactly one window: whichever had OS focus right before invoking the command
+        "layoutShape": "single", // free text, e.g. "single", "4 columns", "2x2 grid"
+        "groups": [
+          {
+            "order": 1, // 1-based position within this window, per your own layoutShape description
+            "occupied": false, // has any tabs
+            "tabKind": null, // "text" | "diff" | "notebook" | "custom" | "terminal" | "webview" | null (only if occupied)
+            "lockedBefore": false, // locked state prior to running the command
+            "activeInWindow": false // is this the active group within its own window (each window tracks one independently)
+          }
+        ]
+      }
+    ],
+    "invocation": {
+      "command": "lockAllGroups.lockOccupied", // or "lockAllGroups.lockAll"
+      "invokedFrom": "main", // id of the window whose Command Palette you used
+      "attempt": 1, // increment on reruns of the same layout/command
+      "priorAttemptsIdentical": null // true | false | null — did previous attempts on this same context give the same result?
+    },
+    "notes": ""
+  },
+
+  "results": {
+    "outputChannelRaw": "", // verbatim full text from the "Lock All Groups" output channel; "" if it never opened
+    "notificationMessage": "", // verbatim text of the info popup
+    "perGroupResult": [
+      {
+        "windowId": "main", // matches context.windows[].id
+        "order": 1, // matches context.windows[].groups[].order
+        "lockedAfter": false // direct observation: does this group show as locked afterward? (not derivable from the output text)
+      }
+    ],
+    "sideEffects": {
+      "newOrChangedGroups": [], // e.g. [{ "windowId": "main", "order": 2, "description": "new empty group appeared" }]
+      "windowCountChanged": false,
+      "finalFocusedWindow": "main", // check AFTER the run completes: which window's title bar is foregrounded (not where you invoked the command from — that's invocation.invokedFrom, and focus may shift as a side effect of the run, which is part of what we're testing)
+      "finalActiveGroup": { "windowId": "main", "order": 1 } // the active group WITHIN finalFocusedWindow only — skip for other windows, not meaningful there. Trivial (always order 1) when that window has a single group; only diagnostic once a window has multiple groups (VS Code highlights the active one — border color editorGroup.focusedEmptyBorder when empty, highlighted tab when occupied)
+    },
+    "devToolsErrors": [], // optional; only if you checked Help > Toggle Developer Tools
+    "notes": ""
+  }
+}

@@ -12,6 +12,7 @@ eslint.config/**
 icon/_gen.js
 icon/extension.svg
 node_modules/**
+repro/**
 src/**
 todo/**
 tsconfig.json
