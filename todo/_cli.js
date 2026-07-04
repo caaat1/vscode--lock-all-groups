@@ -3,6 +3,7 @@
 //   node todo/_cli.js                -> print Now + Next
 //   node todo/_cli.js add <text...>  -> prepend a raw line to ## Inbox
 //   node todo/_cli.js done <sub...>  -> move first matching Now/Next item to ## Done
+//   node todo/_cli.js init           -> add the todo npm scripts to package.json
 // Curation (draining Inbox, re-bucketing, ordering) stays a manual, human step.
 const fs = require('fs')
 const path = require('path')
@@ -33,7 +34,7 @@ function headingIndex(lines, name) {
 // Insert `entry` as the first body line under `## <name>`.
 function prependToSection(lines, name, entry) {
   const at = headingIndex(lines, name)
-  if (at === -1) throw new Error(`Section "## ${name}" not found in todo.md`)
+  if (at === -1) throw new Error(`Section "## ${name}" not found in list.md`)
   let i = at + 1
   if (lines[i] === '') i++ // keep the blank line right after the heading
   lines.splice(i, 0, entry)
@@ -90,14 +91,57 @@ function list() {
   }
 }
 
+// Guess a JSON file's indentation from its first indented line, so a rewrite
+// keeps whatever the project already uses (spaces of any width, or tabs).
+function detectIndent(raw) {
+  const m = raw.match(/\n([ \t]+)"/)
+  if (!m) return 2
+  return m[1].includes('\t') ? '\t' : m[1].length
+}
+
+// Install the todo / todo-add / todo-done npm scripts into the sibling
+// package.json, so the folder's commands are reachable via `npm run` too.
+// Rewrites only the scripts it owns, preserving existing formatting; idempotent.
+function init() {
+  const pkgDir = path.join(__dirname, '..')
+  const pkgPath = path.join(pkgDir, 'package.json')
+  if (!fs.existsSync(pkgPath)) throw new Error(`No package.json in ${pkgDir}`)
+
+  const raw = fs.readFileSync(pkgPath, 'utf8')
+  const pkg = JSON.parse(raw)
+  // Reference this script relative to package.json, with forward slashes, so
+  // it survives the folder being renamed or npm running from a subdirectory.
+  const rel = path.relative(pkgDir, __filename).split(path.sep).join('/')
+  const want = {
+    todo: `node ${rel}`,
+    'todo-add': `node ${rel} add`,
+    'todo-done': `node ${rel} done`,
+  }
+
+  pkg.scripts = pkg.scripts || {}
+  const changed = Object.keys(want).filter((k) => pkg.scripts[k] !== want[k])
+  if (changed.length === 0) {
+    console.log('package.json already has the todo scripts')
+    return
+  }
+  for (const k of changed) pkg.scripts[k] = want[k]
+
+  const trailer = raw.endsWith('\n') ? '\n' : ''
+  const out = JSON.stringify(pkg, null, detectIndent(raw)) + trailer
+  fs.writeFileSync(pkgPath, out)
+  console.log(`Added to package.json: ${changed.join(', ')}`)
+}
+
 function main() {
   const [cmd, ...rest] = process.argv.slice(2)
   const arg = rest.join(' ').trim()
   try {
     if (cmd === 'add') add(arg)
     else if (cmd === 'done') done(arg)
+    else if (cmd === 'init') init()
     else if (!cmd || cmd === 'list') list()
-    else throw new Error(`Unknown command "${cmd}". Use: add | done | list`)
+    else
+      throw new Error(`Unknown command "${cmd}". Use: add | done | list | init`)
   } catch (e) {
     console.error(e.message)
     process.exit(1)
