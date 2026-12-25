@@ -3,12 +3,48 @@ import {
   type Project,
   buildLayerList,
   buildProject,
+  fileCode,
 } from '@fibber/eslint-config-taut'
 
 import packageJson from './package.json' with { type: 'json' }
 
+const shownTextMessage = 'Shown text belongs in src/message.ts'
+
+const shownTextValue =
+  ':matches(BinaryExpression[operator="+"], Literal, TemplateLiteral)'
+
+const shownTextNotice =
+  'CallExpression[callee.property.name=' +
+  '/^show(?:Error|Information|Warning)Message$/]'
+
+const shownTextProgress =
+  'CallExpression[callee.property.name="withProgress"] ' +
+  'Property[key.name="title"]'
+
+const shownTextHelper = 'CallExpression[callee.name="sweepWithNotice"]'
+
+const shownTextSelectorList = [
+  `${shownTextNotice} > ${shownTextValue}`,
+  `${shownTextProgress} > ${shownTextValue}`,
+  `${shownTextHelper} > ${shownTextValue}:not(:first-child)`,
+]
+
 const taut: Project = buildProject({
   decision: [
+    {
+      decided: '2026-12-25',
+      files: [...fileCode],
+      kind: 'policy',
+      options: shownTextSelectorList.map((selector) => ({
+        message: shownTextMessage,
+        selector,
+      })),
+      reason:
+        'the text a person reads stays in one module, where its wording is ' +
+        'reviewed as a whole; sweepWithNotice passes it on, so its ' +
+        'arguments count too (user, 2026-12-25)',
+      rule: 'no-restricted-syntax',
+    },
     {
       decided: '2026-12-25',
       entry: [
