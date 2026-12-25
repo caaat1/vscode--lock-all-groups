@@ -11,6 +11,25 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- **Unlock All Editor Groups** command.
+- Groups in floating windows are now locked reliably.
+
+### Changed
+
+- Locking no longer moves the focus or reopens tabs, so it works for every
+  kind of tab, Settings and the Welcome page included.
+- VS Code 1.101 or later is required (was 1.72).
+
+### Removed
+
+- **Lock Occupied Editor Groups** command (`lockAllGroups.lockOccupied`): the
+  new way of locking can't tell occupied groups from empty ones.
+- The output channel.
+
 ## [0.1.9] - 2026-07-04
 
 ### Added
