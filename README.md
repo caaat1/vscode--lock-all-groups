@@ -1,4 +1,4 @@
-# Lock All Editor Groups
+# Lock/Unlock All Editor Groups
 
 Lock your entire editor layout at once, floating windows included — prevents files from opening in the wrong group when you have a carefully arranged workspace.
 
