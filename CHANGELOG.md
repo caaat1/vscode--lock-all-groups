@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the "Lock All Editor Groups" extension are documented
+All notable changes to the "Lock/Unlock All Editor Groups" extension are documented
 in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
@@ -10,6 +10,13 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 (v0.0.6 through v0.1.9) lives in the git log.
 
 ## [Unreleased]
+
+## [0.2.1] - 2026-12-25
+
+### Changed
+
+- The extension is now called **Lock/Unlock All Editor Groups** (was Lock All
+  Editor Groups). Its ID and its commands stay the same.
 
 ## [0.2.0] - 2026-12-25
 
@@ -53,4 +60,5 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 
 [0.1.9]: https://github.com/caaat1/vscode--lock-all-groups/commits/main
 [0.2.0]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.0
-[Unreleased]: https://github.com/caaat1/vscode--lock-all-groups/compare/v0.2.0...main
+[0.2.1]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.1
+[Unreleased]: https://github.com/caaat1/vscode--lock-all-groups/compare/v0.2.1...main
