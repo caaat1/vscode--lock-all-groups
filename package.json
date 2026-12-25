@@ -7,6 +7,9 @@
     "@vscode/vsce-sign@2.0.9": true,
     "keytar@7.9.0": true
   },
+  "author": {
+    "name": "KGolov"
+  },
   "categories": [
     "Other"
   ],
@@ -67,10 +70,10 @@
     "clean": "rimraf out",
     "compile": "tsc -p ./",
     "generate-icon": "node icon/_gen.js",
-    "package": "vsce package --out dist/vsix/",
+    "package": "node tool/vsix/write/script.mts",
     "precompile": "npm run clean",
     "prewatch": "npm run clean",
-    "publish": "vsce publish --out dist/vsix/",
+    "publish": "vsce publish",
     "sync-repo-description": "node _syncRepoDescription.js",
     "todo": "node todo/_cli.js",
     "todo-add": "node todo/_cli.js add",
