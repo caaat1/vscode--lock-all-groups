@@ -1,22 +1,22 @@
 {
-  "version": "2.0.0",
   "tasks": [
     {
-      "type": "npm",
-      "script": "compile",
       "group": {
-        "kind": "build",
-        "isDefault": true
+        "isDefault": true,
+        "kind": "build"
       },
+      "label": "npm: compile",
       "problemMatcher": "$tsc",
-      "label": "npm: compile"
+      "script": "compile",
+      "type": "npm"
     },
     {
-      "type": "npm",
-      "script": "watch",
       "isBackground": true,
+      "label": "npm: watch",
       "problemMatcher": "$tsc-watch",
-      "label": "npm: watch"
+      "script": "watch",
+      "type": "npm"
     }
-  ]
+  ],
+  "version": "2.0.0"
 }
