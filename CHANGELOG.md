@@ -11,6 +11,8 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-25
+
 ### Changed
 
 - The extension is now called **Lock/Unlock All Editor Groups** (was Lock All
@@ -58,4 +60,5 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 
 [0.1.9]: https://github.com/caaat1/vscode--lock-all-groups/commits/main
 [0.2.0]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.0
-[Unreleased]: https://github.com/caaat1/vscode--lock-all-groups/compare/v0.2.0...main
+[0.2.1]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.1
+[Unreleased]: https://github.com/caaat1/vscode--lock-all-groups/compare/v0.2.1...main
