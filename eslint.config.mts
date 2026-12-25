@@ -36,6 +36,30 @@ const taut: Project = buildProject({
         'Lock All (user, 2026-12-25)',
       rule: '@typescript-eslint/no-floating-promises',
     },
+    {
+      decided: '2026-12-25',
+      entry: [
+        'error',
+        {
+          bundledDependencies: false,
+          devDependencies: true,
+          includeInternal: true,
+          includeTypes: true,
+          optionalDependencies: false,
+          peerDependencies: true,
+        },
+      ],
+      files: ['tool/icon/write/script.mts', 'tool/vsix/write/script.mts'],
+      kind: 'relaxation',
+      lesson:
+        'a dependency rule asks who runs the file; ' +
+        'for a build script, that is the developer',
+      reason:
+        'the icon and VSIX writers run only where the extension is ' +
+        'developed, so its devDependencies are installed, and the files ' +
+        'list keeps both out of the VSIX (user, 2026-12-25)',
+      rule: 'import-x/no-extraneous-dependencies',
+    },
   ],
   layer: buildLayerList({ engines: packageJson.engines.node }),
 })
