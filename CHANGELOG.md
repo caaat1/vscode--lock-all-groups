@@ -23,6 +23,7 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 - Locking no longer moves the focus or reopens tabs, so it works for every
   kind of tab, Settings and the Welcome page included.
 - VS Code 1.101 or later is required (was 1.72).
+- New icon: the lock on a black tile with a blue border.
 
 ### Removed
 
