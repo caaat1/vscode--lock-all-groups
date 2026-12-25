@@ -1,39 +1,42 @@
-import * as vscode from 'vscode'
+import {
+  type ExtensionContext,
+  ProgressLocation,
+  commands,
+  window,
+} from 'vscode'
 
-import { sweepGroup } from './group/sweep'
-import { message } from './message'
+import { sweepGroup } from './group/sweep.ts'
+import { message } from './message.ts'
 
 async function sweepWithNotice(
   command: string,
   progressTitle: string,
   notice: string
-): Promise<void> {
-  await vscode.window.withProgress(
-    { location: vscode.ProgressLocation.Window, title: progressTitle },
-    (): Promise<void> => sweepGroup(command)
+): Promise<undefined> {
+  await window.withProgress(
+    { location: ProgressLocation.Window, title: progressTitle },
+    async () => {
+      await sweepGroup(command)
+    }
   )
-  void vscode.window.showInformationMessage(notice)
+  window.showInformationMessage(notice)
 }
 
-export function activate(context: vscode.ExtensionContext): void {
+export function activate(context: ExtensionContext): undefined {
   context.subscriptions.push(
-    vscode.commands.registerCommand(
-      'lockAllGroups.lockAll',
-      (): Promise<void> =>
-        sweepWithNotice(
-          'workbench.action.lockEditorGroup',
-          message.progress.locking,
-          message.notice.allLocked
-        )
-    ),
-    vscode.commands.registerCommand(
-      'lockAllGroups.unlockAll',
-      (): Promise<void> =>
-        sweepWithNotice(
-          'workbench.action.unlockEditorGroup',
-          message.progress.unlocking,
-          message.notice.allUnlocked
-        )
-    )
+    commands.registerCommand('lockAllGroups.lockAll', async () => {
+      await sweepWithNotice(
+        'workbench.action.lockEditorGroup',
+        message.progress.locking,
+        message.notice.allLocked
+      )
+    }),
+    commands.registerCommand('lockAllGroups.unlockAll', async () => {
+      await sweepWithNotice(
+        'workbench.action.unlockEditorGroup',
+        message.progress.unlocking,
+        message.notice.allUnlocked
+      )
+    })
   )
 }

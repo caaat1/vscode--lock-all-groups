@@ -27,27 +27,27 @@
   },
   "description": "Locks or unlocks all editor groups in VS Code at once, floating windows included.",
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
+    "@fibber/eslint-config-taut": "github:caaat1/eslint--config--taut#v0.1.15",
     "@resvg/resvg-js": "^2.0.0",
-    "@types/node": "^24.10.1",
-    "@types/vscode": "~1.101.0",
-    "@typescript-eslint/eslint-plugin": "^8.47.0",
-    "@typescript-eslint/parser": "^8.47.0",
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.101.0",
     "@vscode/vsce": "^3.0.0",
-    "eslint": "^9.39.1",
-    "eslint-import-resolver-typescript": "^4.4.4",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-promise": "^7.2.1",
-    "eslint-plugin-security": "^3.0.1",
-    "eslint-plugin-unicorn": "^62.0.0",
-    "globals": "^16.5.0",
+    "eslint": "10.15.0",
     "rimraf": "^6.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "6.0.3"
   },
   "displayName": "Lock All Editor Groups",
   "engines": {
+    "node": ">=22.15.1",
     "vscode": "^1.101.0"
   },
+  "files": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "icon/extension.png",
+    "out/**/*.js"
+  ],
   "icon": "icon/extension.png",
   "keywords": [
     "editor",
@@ -61,6 +61,11 @@
   "license": "MIT",
   "main": "./out/extension.js",
   "name": "lock-all-groups",
+  "overrides": {
+    "katex": "0.19.1",
+    "minimatch": "^11.0.8"
+  },
+  "prettier": "@fibber/eslint-config-taut/prettier.json",
   "publisher": "fibber",
   "repository": {
     "type": "git",
@@ -68,18 +73,23 @@
   },
   "scripts": {
     "clean": "rimraf out",
-    "compile": "tsc -p ./",
-    "generate-icon": "node icon/_gen.js",
+    "compile": "tsc -p tsconfig.build.json",
+    "generate-icon": "node tool/icon/write/script.mts",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config --max-warnings 0 .",
+    "lint:fix": "npm run lint -- --fix",
+    "lint:taut": "taut-check",
     "package": "node tool/vsix/write/script.mts",
     "precompile": "npm run clean",
     "prewatch": "npm run clean",
     "publish": "vsce publish",
-    "sync-repo-description": "node _syncRepoDescription.js",
+    "sync-repo-description": "node tool/repo/description/write/script.mts",
     "todo": "node todo/_cli.js",
     "todo-add": "node todo/_cli.js add",
     "todo-done": "node todo/_cli.js done",
+    "type-check": "tsc -p tsconfig.json",
+    "validate": "npm run type-check && npm run lint && npm run lint:taut",
     "vscode:prepublish": "npm run compile",
-    "watch": "tsc --watch -p ./"
+    "watch": "tsc --watch -p tsconfig.build.json"
   },
   "version": "0.2.0"
 }

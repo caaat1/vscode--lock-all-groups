@@ -50,3 +50,7 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 - Excluded internal dev tooling (Prettier config, the flat ESLint config, and
   the `todo/` workflow files) from the packaged `.vsix` — they were being
   bundled into the shipped extension by mistake.
+
+[0.1.9]: https://github.com/caaat1/vscode--lock-all-groups/commits/main
+[0.2.0]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.0
+[Unreleased]: https://github.com/caaat1/vscode--lock-all-groups/compare/v0.2.0...main
