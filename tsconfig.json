@@ -1,9 +1,7 @@
 {
   "compilerOptions": {
-    "allowJs": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
-    "checkJs": true,
     "erasableSyntaxOnly": true,
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
@@ -28,5 +26,5 @@
     "target": "ES2024",
     "types": ["node", "vscode"]
   },
-  "include": ["eslint.config.mts", "src", "todo", "tool"]
+  "include": ["eslint.config.mts", "src", "tool"]
 }
