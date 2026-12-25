@@ -8,6 +8,10 @@ import {
 import { sweepGroup } from './group/sweep.ts'
 import { message } from './message.ts'
 
+type ActivationContext = Readonly<{
+  subscriptions: Readonly<Pick<ExtensionContext['subscriptions'], 'push'>>
+}>
+
 async function sweepWithNotice(
   command: string,
   progressTitle: string,
@@ -22,7 +26,7 @@ async function sweepWithNotice(
   window.showInformationMessage(notice)
 }
 
-export function activate(context: ExtensionContext): undefined {
+export function activate(context: ActivationContext): undefined {
   context.subscriptions.push(
     commands.registerCommand('lockAllGroups.lockAll', async () => {
       await sweepWithNotice(
