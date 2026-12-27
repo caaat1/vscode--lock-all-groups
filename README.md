@@ -22,3 +22,11 @@ Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run one of:
 ## Requirements
 
 VS Code 1.101 or later.
+
+## More extensions
+
+I also make these:
+
+- [Mark & Pin Files](https://marketplace.visualstudio.com/items?itemName=fibber.mark-files-plus): mark files in the explorer with a push pin, a symbol or a color, and see them all in one list.
+- [Empty File & Folder Highlighter](https://marketplace.visualstudio.com/items?itemName=fibber.empty-file-highlighter-plus): see in the explorer which files and folders are empty.
+- [Workbench Color Editor](https://marketplace.visualstudio.com/items?itemName=fibber.workbench-color-customizations): change the colors of VS Code's window with sliders and see the result as you go.
