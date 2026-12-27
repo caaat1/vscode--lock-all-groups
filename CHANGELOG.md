@@ -11,6 +11,10 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 
 ## [Unreleased]
 
+### Changed
+
+- The lock on the icon is slightly wider.
+
 ## [0.2.2] - 2026-12-27
 
 ### Added
