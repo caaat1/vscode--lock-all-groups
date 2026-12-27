@@ -11,6 +11,12 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-27
+
+### Changed
+
+- The lock on the icon is slightly wider.
+
 ## [0.2.2] - 2026-12-27
 
 ### Added
@@ -68,4 +74,5 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 [0.2.0]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.0
 [0.2.1]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.1
 [0.2.2]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.2
-[Unreleased]: https://github.com/caaat1/vscode--lock-all-groups/compare/v0.2.2...main
+[0.2.3]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.3
+[Unreleased]: https://github.com/caaat1/vscode--lock-all-groups/compare/v0.2.3...main
