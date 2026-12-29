@@ -11,6 +11,12 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-29
+
+### Added
+
+- The README links to the author's extensions on Open VSX too. Nothing else has changed.
+
 ## [0.2.3] - 2026-12-27
 
 ### Changed
@@ -75,4 +81,5 @@ Tracking starts at v0.1.9, treated as the baseline; earlier iteration history
 [0.2.1]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.1
 [0.2.2]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.2
 [0.2.3]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.3
-[Unreleased]: https://github.com/caaat1/vscode--lock-all-groups/compare/v0.2.3...main
+[0.2.4]: https://github.com/caaat1/vscode--lock-all-groups/releases/tag/v0.2.4
+[Unreleased]: https://github.com/caaat1/vscode--lock-all-groups/compare/v0.2.4...main
