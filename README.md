@@ -31,4 +31,4 @@ I also make these:
 - [Empty File & Folder Highlighter](https://marketplace.visualstudio.com/items?itemName=fibber.empty-file-highlighter-plus): see in the explorer which files and folders are empty.
 - [Workbench Color Editor](https://marketplace.visualstudio.com/items?itemName=fibber.workbench-color-customizations): change the colors of VS Code's window with sliders and see the result as you go.
 
-See [all my extensions](https://marketplace.visualstudio.com/publishers/fibber) on the Marketplace.
+See all my extensions on the [Marketplace](https://marketplace.visualstudio.com/publishers/fibber) or on [Open VSX](https://open-vsx.org/namespace/fibber).
