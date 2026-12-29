@@ -88,5 +88,5 @@
     "vscode:prepublish": "npm run compile",
     "watch": "tsc --watch -p tsconfig.build.json"
   },
-  "version": "0.2.3"
+  "version": "0.2.4"
 }
